@@ -36,7 +36,7 @@ const systems: System[] = [
     description:
       "AI support backend handling stateful conversations across horizontally-scaled ECS. I built the real-time concurrency core — exactly-one agent spawn via Redis SetNX, cross-instance Pub/Sub — and the in-house agent service that replaced Flowise: PydanticAI agents on a conversation graph calling 20+ backend tools, a fallback-wrapped model cascade, and a realtime voice agent over LiveKit WebRTC.",
     metrics: ["36K chats/week", "80% AI deflection", "voice + chat", "20+ tools"],
-    demoHref: "#sageai-demo",
+    demoHref: "#demo-mGrQzl-AGV0",
     featured: true,
   },
   {
