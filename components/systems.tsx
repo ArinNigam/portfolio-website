@@ -1,7 +1,7 @@
 import { SectionHeading } from "@/components/section-heading"
 import { Reveal } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
-import { ExternalLink, Github } from "lucide-react"
+import { ExternalLink, Github, Play } from "lucide-react"
 
 type System = {
   name: string
@@ -13,6 +13,7 @@ type System = {
   liveUrl?: string
   liveLabel?: string
   codeUrl?: string
+  demoHref?: string
   featured?: boolean
 }
 
@@ -35,6 +36,7 @@ const systems: System[] = [
     description:
       "AI support backend handling stateful conversations across horizontally-scaled ECS. I built the real-time concurrency core — exactly-one agent spawn via Redis SetNX, cross-instance Pub/Sub — and the in-house agent service that replaced Flowise: PydanticAI agents on a conversation graph calling 20+ backend tools, a fallback-wrapped model cascade, and a realtime voice agent over LiveKit WebRTC.",
     metrics: ["36K chats/week", "80% AI deflection", "voice + chat", "20+ tools"],
+    demoHref: "#sageai-demo",
     featured: true,
   },
   {
@@ -137,8 +139,16 @@ export function Systems() {
                   ))}
                 </div>
 
-                {(s.liveUrl || s.codeUrl) && (
+                {(s.liveUrl || s.codeUrl || s.demoHref) && (
                   <div className="mt-5 flex gap-3 border-t pt-4">
+                    {s.demoHref && (
+                      <Button size="sm" variant="outline" asChild>
+                        <a href={s.demoHref}>
+                          <Play className="mr-2 h-3.5 w-3.5" />
+                          Watch the demo
+                        </a>
+                      </Button>
+                    )}
                     {s.liveUrl && (
                       <Button size="sm" variant="outline" asChild>
                         <a href={s.liveUrl} target="_blank" rel="noopener noreferrer">
